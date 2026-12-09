@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Globe, Share2 } from 'lucide-react';
 import { ContactForm } from './components/ContactForm';
 import { ResilientImage } from './components/ResilientImage';
+import { TechStackSlider } from './components/TechStackSlider';
 import { SOCIAL_LINKS, TRANSLATIONS, type Language } from './i18n/translations';
 
 const LANGUAGES: Array<{ code: Language; short: string; name: string }> = [
@@ -89,6 +90,12 @@ export default function App() {
               className="hover:text-[#0F172A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.nav.architecture}
+            </a>
+            <a
+              href="#solidity"
+              className="hover:text-[#0F172A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              {t.nav.solidity}
             </a>
             <a
               href="#benefits"
@@ -340,8 +347,89 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section 3: Benefits & Deployment Scenarios */}
-        <section id="benefits" className="border-t border-slate-200 bg-white">
+        {/* Section 3: Technical Solidity & Mathematical Persistence Model */}
+        <section id="solidity" className="border-t border-slate-200 bg-white">
+          <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
+            <div className="max-w-3xl">
+              <p className="text-xs font-medium text-[#1E40AF]">{t.solidity.kicker}</p>
+              <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] text-balance">
+                {t.solidity.title}
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-slate-600">
+                {t.solidity.subtitle}
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              {/* Card 1: Endowment Sustainability Formula */}
+              <article className="lg:col-span-7 bg-[#F8FAFC] border border-slate-200 rounded-xl p-7 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="text-xs font-mono text-slate-500 tabular-nums">
+                    {t.solidity.formulaCard.index}
+                  </div>
+                  <h3 className="mt-2 text-xl font-semibold text-[#0F172A]">
+                    {t.solidity.formulaCard.title}
+                  </h3>
+
+                  <div className="mt-5 px-5 py-4 bg-white border border-slate-200 rounded-lg font-mono text-base sm:text-lg font-semibold text-[#1E40AF] overflow-x-auto whitespace-nowrap">
+                    {t.solidity.formulaCard.formula}
+                  </div>
+
+                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
+                    {t.solidity.formulaCard.explanation}
+                  </p>
+                </div>
+
+                <dl className="mt-6 pt-5 border-t border-slate-200 space-y-2.5">
+                  {t.solidity.formulaCard.variables.map((variable) => (
+                    <div key={variable.symbol} className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 text-sm">
+                      <dt className="sm:col-span-3 font-mono font-semibold text-[#0F172A] tabular-nums">
+                        {variable.symbol}
+                      </dt>
+                      <dd className="sm:col-span-9 text-slate-600">{variable.meaning}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+
+              {/* Card 2: Proof of Access (PoA) */}
+              <article className="lg:col-span-5 bg-[#F8FAFC] border border-slate-200 rounded-xl p-7 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="text-xs font-mono text-slate-500 tabular-nums">
+                    {t.solidity.poaCard.index}
+                  </div>
+                  <h3 className="mt-2 text-xl font-semibold text-[#0F172A]">
+                    {t.solidity.poaCard.title}
+                  </h3>
+                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
+                    {t.solidity.poaCard.explanation}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-slate-200">
+                  <p className="text-sm font-medium text-[#0F172A] leading-relaxed">
+                    “{t.solidity.quote}”
+                  </p>
+                  <div className="mt-3 text-xs font-medium text-slate-500">
+                    {t.solidity.poaCard.meta}
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            {/* Horizontal Technology Stack Slider */}
+            <TechStackSlider
+              language={language}
+              title={t.solidity.stackTitle}
+              subtitle={t.solidity.stackSubtitle}
+              prevLabel={t.solidity.prevLabel}
+              nextLabel={t.solidity.nextLabel}
+            />
+          </div>
+        </section>
+
+        {/* Section 4: Benefits & Deployment Scenarios */}
+        <section id="benefits" className="border-t border-slate-200 bg-[#F8FAFC]">
           <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
             <div className="max-w-2xl">
               <p className="text-xs font-medium text-[#1E40AF]">{t.benefits.kicker}</p>
@@ -383,7 +471,7 @@ export default function App() {
                 {t.benefits.useCases.map((useCase) => (
                   <div
                     key={useCase.sector}
-                    className="p-5 bg-[#F8FAFC] border border-slate-200 rounded-xl"
+                    className="p-5 bg-white border border-slate-200 rounded-xl"
                   >
                     <h4 className="text-sm font-semibold text-[#0F172A]">{useCase.sector}</h4>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">{useCase.detail}</p>
@@ -394,8 +482,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section 4: Contact & Mailgun Form */}
-        <section id="contact" className="border-t border-slate-200 bg-[#F8FAFC]">
+        {/* Section 5: Contact & Mailgun Form */}
+        <section id="contact" className="border-t border-slate-200 bg-white">
           <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               <div className="lg:col-span-5">
@@ -421,7 +509,7 @@ export default function App() {
                           href={social.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-between w-full sm:w-auto sm:min-w-[260px] px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-800 hover:border-[#1E40AF] hover:text-[#1E40AF] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E40AF]"
+                          className="inline-flex items-center justify-between w-full sm:w-auto sm:min-w-[260px] px-4 py-2.5 bg-[#F8FAFC] border border-slate-200 rounded-lg text-sm text-slate-800 hover:border-[#1E40AF] hover:text-[#1E40AF] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E40AF]"
                         >
                           <span>
                             <span className="font-medium">{social.label}</span>
@@ -447,7 +535,7 @@ export default function App() {
       </main>
 
       {/* Quiet Footer */}
-      <footer className="border-t border-slate-200 bg-white">
+      <footer className="border-t border-slate-200 bg-[#F8FAFC]">
         <div className="max-w-[1200px] mx-auto px-6 py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-5">
@@ -470,6 +558,11 @@ export default function App() {
                 <li>
                   <a href="#architecture" className="hover:text-[#0F172A] transition-colors">
                     {t.nav.architecture}
+                  </a>
+                </li>
+                <li>
+                  <a href="#solidity" className="hover:text-[#0F172A] transition-colors">
+                    {t.nav.solidity}
                   </a>
                 </li>
                 <li>

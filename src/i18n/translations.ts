@@ -5,6 +5,7 @@ export interface TranslationSchema {
   nav: {
     overview: string;
     architecture: string;
+    solidity: string;
     benefits: string;
     contact: string;
     cta: string;
@@ -42,6 +43,32 @@ export interface TranslationSchema {
     }>;
     nodeImageAlt: string;
     sealImageAlt: string;
+  };
+  solidity: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    formulaCard: {
+      index: string;
+      title: string;
+      formula: string;
+      explanation: string;
+      variables: Array<{
+        symbol: string;
+        meaning: string;
+      }>;
+    };
+    poaCard: {
+      index: string;
+      title: string;
+      explanation: string;
+      meta: string;
+    };
+    quote: string;
+    stackTitle: string;
+    stackSubtitle: string;
+    prevLabel: string;
+    nextLabel: string;
   };
   benefits: {
     kicker: string;
@@ -106,166 +133,210 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     nav: {
       overview: 'Overview',
       architecture: 'Architecture',
+      solidity: 'Persistence',
       benefits: 'Benefits',
       contact: 'Contact',
       cta: 'Request Briefing',
     },
     hero: {
-      kicker: 'Web3 & Enterprise Data Preservation',
-      title: 'Permanent storage engineered for cryptographic certainty.',
+      kicker: 'Permanent Web3 Storage Protocol · L1 Endurance · DIDIT & NFT Custody',
+      title: 'Permanent long-term storage and discovery protocol.',
       subtitle:
-        'Minb LongStorage preserves critical datasets, digital records, and immutable archives across distributed storage nodes—verifiable without trusting a single provider.',
+        'Minb LongStorage is a decentralized network and protocol built around permanent Layer 1 archival storage (200+ years), with optional renewable Layer 2 pinning (1–5 years). Store, explore, play, or sell music, video, text, and documents—from Web2 uploads to direct CID/SID and NFT links.',
       primaryCta: 'Start a Technical Inquiry',
       secondaryCta: 'Explore Architecture',
       shareLabel: 'Share',
       shareCopied: 'Link copied',
-      shareText: 'Minb LongStorage — Verifiable long-term data preservation and immutable archival infrastructure.',
+      shareText:
+        'Minb LongStorage — Permanent L1 storage protocol (200+ yrs) with Web2-to-Web3 bridge, music/video/text discovery, DIDIT identity, and NFT value.',
       imageAlt: 'Minimalist data archival corridor with brushed aluminum storage monoliths',
     },
     specs: [
       {
-        value: '11 Nines',
-        label: 'Durability Architecture',
-        detail: 'Erasure-coded parity across independent nodes',
+        value: '200+ Yrs',
+        label: 'Permanent L1 Flagship',
+        detail: 'One-time Storage Endowment with Proof of Access',
       },
       {
-        value: 'SHA-256',
-        label: 'Cryptographic Sealing',
-        detail: 'Content-addressed verification on every object',
+        value: '1–5 Yrs',
+        label: 'Optional L2 Pinning',
+        detail: 'Renewable IPFS/edge cycles for active short-term use',
       },
       {
-        value: 'Zero-Trust',
-        label: 'Client Encryption',
-        detail: 'Keys remain exclusively under your custody',
+        value: 'Web2 → Web3',
+        label: 'Media, CID/SID & NFT',
+        detail: 'Music, video, text, documents, or existing Web3 links',
       },
       {
-        value: 'Multi-Region',
-        label: 'Sovereign Redundancy',
-        detail: 'Resilient against single-datacenter outages',
+        value: 'Wallet + DIDIT',
+        label: 'Protocol Security',
+        detail: 'Smart contract ownership with DIDIT identity check',
       },
     ],
     overview: {
-      kicker: 'What Is Minb LongStorage',
-      title: 'Long-horizon archival without vendor lock-in or silent bit rot.',
+      kicker: 'A Complete Network & Protocol',
+      title: 'Built for permanent preservation, open content exploration, and Web3 ownership.',
       description:
-        'Conventional cloud buckets optimize for short-term reads while exposing multi-decade archives to silent corruption, opaque billing escalations, and single-provider outages. Minb LongStorage combines deterministic cryptographic sealing with decentralized redundancy so your records remain intact, auditable, and retrievable over decades.',
+        'More than passive cloud space, Minb LongStorage operates as a unified network and protocol where users store, explore, and play all types of media—music, video, text, and archives. Migrate seamlessly from Web2 by uploading files or connect directly in Web3 via CID/SID or NFT, backed by a smart contract, DIDIT identity validation, and your own wallet.',
     },
     architecture: {
-      kicker: 'Technical Architecture',
-      title: 'Four engineering layers protecting every stored byte.',
+      kicker: 'Protocol Architecture',
+      title: 'Centuries-scale L1 permanence with optional L2 flexibility.',
       subtitle:
-        'Designed for organizations and Web3 builders that require mathematical proof of integrity rather than contractual promises alone.',
+        'While optional Layer 2 pinning handles renewable 1–5 year cycles, our core attraction is permanent Layer 1 storage engineered to outlast centralized platforms.',
       cards: [
         {
           index: '01.',
-          title: 'Content-Addressed Immutability',
+          title: 'Permanent L1 (200+ Years) & Optional L2 (1–5 Years)',
           summary:
-            'Every file and snapshot is hashed at ingest to produce a deterministic Merkle root. Any single-bit alteration invalidates the signature and triggers automated shard repair.',
-          meta: 'Merkle Proofs · Immutable Digest',
+            'Our flagship Layer 1 uses Arweave and Irys endowment economics for permanent 200+ year preservation without recurring renewals. Layer 2 remains available as an option for renewable 1–5 year IPFS pinning and edge delivery.',
+          meta: 'L1 Permanent Endowment · L2 Renewable Option',
         },
         {
           index: '02.',
-          title: 'Erasure-Coded Distributed Sharding',
+          title: 'Music, Video, Text & Direct CID / NFT Linking',
           summary:
-            'Payloads are segmented into encrypted shards with configurable parity. Data remains fully reconstructible even when multiple storage nodes go offline simultaneously.',
-          meta: 'Reed-Solomon · Geo-Distributed',
+            'Store and monetize diverse file formats—audio tracks, video streams, books, text records, or datasets. Upload directly from Web2 or attach existing Web3 CIDs, SIDs, and NFTs with zero duplication.',
+          meta: 'Music · Video · Text · Web2 & Web3 Ingest',
         },
         {
           index: '03.',
-          title: 'Zero-Knowledge Key Custody',
+          title: 'Smart Contract, Wallet & DIDIT Identity',
           summary:
-            'Encryption happens before data leaves your environment. Storage operators hold verifiable ciphertext only, preserving confidentiality for regulated workloads.',
-          meta: 'AES-256-GCM · Customer Keys',
+            'Every user operates through a dedicated smart contract. Security, signing (EIP-712), and ownership remain inside your Web3 wallet, reinforced by DIDIT identity verification.',
+          meta: 'Smart Contract · DIDIT · Self-Custody Wallet',
         },
         {
           index: '04.',
-          title: 'Continuous Availability Audits',
+          title: 'Open Protocol Explorer & Web Playback',
           summary:
-            'Lightweight challenge-response proofs run continuously to confirm physical persistence across nodes without downloading or exposing entire archives.',
-          meta: 'Automated Proofs · Low Overhead',
+            'As a complete network and protocol, public music, videos, and texts can be searched, explored, and played directly on the web—while private files remain visible only to authorized recipients.',
+          meta: 'Search & Playback · Public or Private Access',
         },
       ],
       nodeImageAlt: 'Precision modular optical storage array arranged in a geometric grid',
       sealImageAlt: 'Aerospace aluminum and optical glass cryptographic prism module',
     },
-    benefits: {
-      kicker: 'Operational Benefits',
-      title: 'Built for durability, predictability, and audit readiness.',
+    solidity: {
+      kicker: 'Technical Solidity & Persistence',
+      title: 'Is it true? The mathematical model behind 200+ year persistence.',
       subtitle:
-        'Clear technical advantages for engineering teams, compliance officers, and decentralized applications.',
+        'Minb LongStorage relies not on commercial promises, but on a decentralized persistence architecture designed to last centuries. Our Storage Endowment model mathematically guarantees the availability of your data across a world-class infrastructure network.',
+      formulaCard: {
+        index: '01.',
+        title: 'Endowment Sustainability Formula',
+        formula: 'Endowment(t) = P₀ × (1 - δ)ᵗ + R(staking)',
+        explanation:
+          'Persistence for 200+ years is guaranteed by the Storage Endowment model in our L1 layer, balancing hardware storage deflation with staking yield on retained capital.',
+        variables: [
+          { symbol: 'P₀', meaning: 'Initial one-time archival payment' },
+          {
+            symbol: 'δ (~30%/yr)',
+            meaning: "Historical deflation rate of storage hardware cost per Kryder's Law",
+          },
+          { symbol: 'R(staking)', meaning: 'Yield generated by staking on retained capital' },
+        ],
+      },
+      poaCard: {
+        index: '02.',
+        title: 'Proof of Access (PoA)',
+        explanation:
+          'To mine a new block, network nodes must cryptographically present a random block from the past. This forces miners to store old and unpopular files (such as your personal documents), ensuring permanent redundancy without relying on central servers.',
+        meta: 'Cryptographic Challenge · Permanent Redundancy',
+      },
+      quote:
+        'In cryptography we trust: the system self-regulates economically through game-theory incentives.',
+      stackTitle: 'Technological Infrastructure & Standards',
+      stackSubtitle:
+        'World-class storage, identity, smart contract, and settlement layers powering Minb LongStorage.',
+      prevLabel: 'Scroll technologies left',
+      nextLabel: 'Scroll technologies right',
+    },
+    benefits: {
+      kicker: 'Capabilities & Benefits',
+      title: 'Store, encrypt, explore, sell, and anchor real value in NFTs.',
+      subtitle:
+        'Designed for anyone passionate about Web3 or seeking permanent preservation for music, video, text, and digital records.',
       items: [
         {
-          title: 'Verifiable Integrity at Any Point in Time',
+          title: 'Encrypt & Share Privately',
           description:
-            'Prove to auditors, partners, or smart contracts that an archived artifact matches its original ingest hash bit-for-bit.',
-          metric: '100% Auditable',
-          context: 'Deterministic proof trail',
+            'Protect sensitive text documents, private videos, or unreleased music with AES-256 encryption so only authorized recipients can decrypt and view them.',
+          metric: 'AES-256',
+          context: 'Private wallet-authorized access',
         },
         {
-          title: 'Elimination of Single-Point Failure',
+          title: 'Explore & Play Public Content on the Web',
           description:
-            'Geographic and provider diversity isolates your cold storage from regional power failures, hardware recalls, or vendor lock-in.',
-          metric: 'N+M Parity',
-          context: 'Automatic self-healing',
+            'Discover and stream public music, video, text, and archival collections across the Minb LongStorage protocol directly from any browser.',
+          metric: 'Explore & Play',
+          context: 'Music · Video · Text · Archives',
         },
         {
-          title: 'Predictable Long-Term Preservation',
+          title: 'Sell Digital Media & Files On-Chain',
           description:
-            'Separate cold archival commitments from volatile egress fees with transparent storage lifecycle policies.',
-          metric: 'Long-Horizon',
-          context: 'Multi-year retention',
+            'List and sell music releases, video productions, written works, or datasets directly under smart contract custody.',
+          metric: 'Sell & Trade',
+          context: 'Direct creator monetization',
+        },
+        {
+          title: 'Real Value Stored in the NFT',
+          description:
+            'Assign real, verifiable economic value to your preserved files and store that value directly inside the associated NFT.',
+          metric: 'NFT Value',
+          context: 'On-chain backed asset',
         },
       ],
-      useCasesTitle: 'Primary Deployment Scenarios',
+      useCasesTitle: 'Supported Formats & Network Scenarios',
       useCases: [
         {
-          sector: 'Web3 & Protocol State',
-          detail: 'Chain snapshots, rollup history, NFT metadata, and decentralized frontend bundles.',
+          sector: 'Music & Audio Releases',
+          detail: 'Preserve master tracks permanently on L1, stream publicly on the web, or sell NFT editions.',
         },
         {
-          sector: 'Compliance & Legal Vaults',
-          detail: 'WORM-equivalent immutable audit logs, financial ledgers, and signed contracts.',
+          sector: 'Video & Film Archives',
+          detail: 'Store high-integrity video assets for centuries or share encrypted screeners privately.',
         },
         {
-          sector: 'Research & Engineering Datasets',
-          detail: 'Reproducible ML training corpora, genomic records, and telemetry baselines.',
+          sector: 'Text, Books & Records',
+          detail: 'Publish permanent articles, manuscripts, and legal documents indexed for search.',
         },
         {
-          sector: 'Air-Gapped Disaster Recovery',
-          detail: 'Immutable off-site backup targets hardened against ransomware tampering.',
+          sector: 'Web2 → Web3 CID & NFTs',
+          detail: 'Bridge local files or attach existing CIDs/NFTs directly to your smart contract.',
         },
       ],
     },
     contact: {
       kicker: 'Connect With Us',
-      title: 'Discuss your archival requirements.',
+      title: 'Questions about Minb LongStorage?',
       subtitle:
-        'Send a technical inquiry directly to the Minb LongStorage team. Messages are dispatched through our server-side Mailgun relay.',
+        'Send a technical or partnership inquiry directly to the Minb LongStorage team via our server-side Mailgun relay.',
       channelsTitle: 'Official Channels',
       channelsNote:
-        'Follow Minb LongStorage announcements, architecture notes, and community updates across our verified profiles.',
+        'Follow Minb LongStorage updates on permanent L1 storage, Web3 media discovery, smart contracts, and protocol releases.',
       form: {
         nameLabel: 'Full Name',
         namePlaceholder: 'Ada Lovelace',
         emailLabel: 'Email Address',
         emailPlaceholder: 'you@organization.com',
-        orgLabel: 'Organization (Optional)',
-        orgPlaceholder: 'Protocol, Research Lab, or Enterprise',
+        orgLabel: 'Organization or Project (Optional)',
+        orgPlaceholder: 'Web3 Project, Studio, or Personal Archive',
         topicLabel: 'Inquiry Topic',
         topics: [
-          'Architecture & Technical Briefing',
-          'Web3 / Protocol Archive Integration',
-          'Enterprise Long-Term Preservation',
-          'Partnership or Press Inquiry',
+          'Permanent L1 Storage (200+ Years)',
+          'Web2 to Web3 File, CID & NFT Migration',
+          'Music, Video & Text Publishing / Sales',
+          'Smart Contract, DIDIT & Wallet Integration',
         ],
         messageLabel: 'Message',
         messagePlaceholder:
-          'Describe your dataset scale, retention horizon, or integration questions...',
+          'Tell us what media or files you want to preserve, explore, or sell, or ask about our L1 endowment model...',
         submitIdle: 'Send Inquiry via Mailgun',
         submitSending: 'Dispatching Message...',
         successTitle: 'Inquiry dispatched successfully',
         successBody:
-          'Your message has been delivered through Mailgun. Our team will respond to your email address shortly.',
+          'Your message has been delivered through Mailgun. Our team will reply to your email address shortly.',
         sendAnother: 'Send another message',
         errors: {
           invalidName: 'Please enter your name (at least 2 characters).',
@@ -279,7 +350,8 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       },
     },
     footer: {
-      tagline: 'Cryptographic long-term data preservation and verifiable archival infrastructure.',
+      tagline:
+        'Decentralized network and protocol for permanent L1 storage (200+ yrs), optional L2 pinning, Web3 media playback, DIDIT identity, and NFT value.',
       socialTitle: 'Social',
       navigationTitle: 'Sections',
       languageTitle: 'Language',
@@ -291,161 +363,205 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     nav: {
       overview: 'Aperçu',
       architecture: 'Architecture',
+      solidity: 'Pérennité',
       benefits: 'Avantages',
       contact: 'Contact',
       cta: 'Demander un Briefing',
     },
     hero: {
-      kicker: 'Préservation des Données Web3 & Entreprise',
-      title: 'Un stockage permanent conçu pour la certitude cryptographique.',
+      kicker: 'Protocole de Stockage Permanent Web3 · Couche L1 · DIDIT & NFT',
+      title: 'Protocole de stockage permanent et d’exploration Web3.',
       subtitle:
-        'Minb LongStorage préserve vos jeux de données critiques, registres numériques et archives immuables sur des nœuds distribués—vérifiables sans dépendre d’un fournisseur unique.',
+        'Minb LongStorage est un réseau et un protocole conçus autour du stockage permanent en couche L1 (200+ ans), avec option renouvelable en couche L2 (1–5 ans). Stockez, explorez, lisez ou vendez musique, vidéo, texte et archives—du Web2 au Web3 par CID/SID et NFT.',
       primaryCta: 'Envoyer une Demande Technique',
       secondaryCta: 'Explorer l’Architecture',
       shareLabel: 'Partager',
       shareCopied: 'Lien copié',
-      shareText: 'Minb LongStorage — Préservation cryptographique des données à long terme et archivage immuable.',
+      shareText:
+        'Minb LongStorage — Protocole de stockage permanent L1 (200+ ans), pont Web2-Web3, lecture musique/vidéo/texte, identité DIDIT et valeur NFT.',
       imageAlt: 'Couloir minimaliste d’archivage de données avec baies en aluminium brossé',
     },
     specs: [
       {
-        value: '11 Neuf',
-        label: 'Durabilité Visée',
-        detail: 'Codage par effacement réparti sur nœuds indépendants',
+        value: '200+ Ans',
+        label: 'L1 Permanent Phare',
+        detail: 'Dotation unique Storage Endowment & Proof of Access',
       },
       {
-        value: 'SHA-256',
-        label: 'Scellement Cryptographique',
-        detail: 'Vérification par adressage de contenu sur chaque objet',
+        value: '1–5 Ans',
+        label: 'Option L2 Renouvelable',
+        detail: 'Cycles IPFS/edge flexibles pour besoins actifs',
       },
       {
-        value: 'Zéro-Confiance',
-        label: 'Chiffrement Client',
-        detail: 'Vos clés restent exclusivement sous votre contrôle',
+        value: 'Web2 → Web3',
+        label: 'Médias, CID/SID & NFT',
+        detail: 'Musique, vidéo, texte ou liens Web3 existants',
       },
       {
-        value: 'Multi-Région',
-        label: 'Redondance Souveraine',
-        detail: 'Résilient face aux pannes d’un centre de données unique',
+        value: 'Wallet + DIDIT',
+        label: 'Sécurité Protocole',
+        detail: 'Contrat intelligent avec vérification d’identité DIDIT',
       },
     ],
     overview: {
-      kicker: 'Qu’est-ce que Minb LongStorage',
-      title: 'L’archivage longue durée sans enfermement propriétaire ni corruption silencieuse.',
+      kicker: 'Un Réseau et un Protocole Complets',
+      title: 'Conçu pour la préservation permanente, l’exploration de contenus et la souveraineté Web3.',
       description:
-        'Les stockages cloud classiques privilégient la lecture à court terme tout en exposant les archives pluriannuelles à l’altération silencieuse, aux hausses tarifaires et aux pannes centralisées. Minb LongStorage associe le scellement cryptographique déterministe à une redondance décentralisée afin de garantir l’intégrité et la disponibilité de vos données sur plusieurs décennies.',
+        'Bien plus qu’un simple espace de stockage, Minb LongStorage forme un réseau et un protocole où chacun peut déposer, explorer et lire tout type de contenu—musique, vidéo, texte et documents. Migrez depuis le Web2 ou connectez vos CID/SID et NFT directement sous contrat intelligent, identité DIDIT et portefeuille personnel.',
     },
     architecture: {
-      kicker: 'Architecture Technique',
-      title: 'Quatre couches d’ingénierie protégeant chaque octet conservé.',
+      kicker: 'Architecture du Protocole',
+      title: 'Permanence L1 sur plusieurs siècles et souplesse optionnelle L2.',
       subtitle:
-        'Conçu pour les organisations et les bâtisseurs Web3 exigeant une preuve mathématique d’intégrité plutôt que de simples promesses contractuelles.',
+        'Si la couche L2 offre en option des cycles renouvelables de 1 à 5 ans, le véritable atout du protocole réside dans le stockage permanent L1 conçu pour traverser les siècles.',
       cards: [
         {
           index: '01.',
-          title: 'Immuabilité par Adressage de Contenu',
+          title: 'L1 Permanent (200+ Ans) & Option L2 (1–5 Ans)',
           summary:
-            'Chaque fichier et instantané est haché à l’ingestion pour générer une racine de Merkle déterministe. Toute altération d’un seul bit invalide la signature et déclenche la réparation.',
-          meta: 'Preuves de Merkle · Empreinte Immuable',
+            'Notre couche L1 phare s’appuie sur Arweave et Irys pour une préservation permanente de 200+ ans sans renouvellement récurrent. La couche L2 reste disponible en option pour l’épinglage IPFS renouvelable sur 1 à 5 ans.',
+          meta: 'Dotation Permanente L1 · Option L2 Renouvelable',
         },
         {
           index: '02.',
-          title: 'Fragmentation Distribuée par Codage d’Effacement',
+          title: 'Musique, Vidéo, Texte & Lien Direct CID / NFT',
           summary:
-            'Les charges utiles sont découpées en fragments chiffrés avec parité configurable. Les données restent reconstructibles même si plusieurs nœuds deviennent indisponibles.',
-          meta: 'Reed-Solomon · Géo-Distribué',
+            'Stockez et vendez de nombreux formats : pistes audio, vidéos, textes, livres ou jeux de données. Importez depuis le Web2 ou attachez directement un CID/SID ou un NFT existant.',
+          meta: 'Musique · Vidéo · Texte · Web2 & Web3',
         },
         {
           index: '03.',
-          title: 'Gouvernance des Clés Zéro-Connaissance',
+          title: 'Contrat Intelligent, Wallet & Identité DIDIT',
           summary:
-            'Le chiffrement s’effectue avant que les données ne quittent votre périmètre. Les opérateurs ne conservent que du texte chiffré vérifiable.',
-          meta: 'AES-256-GCM · Clés Client',
+            'Chaque utilisateur dispose d’un contrat intelligent dédié. Connexions, signatures (EIP-712) et sécurité restent dans votre portefeuille Web3 avec validation d’identité DIDIT.',
+          meta: 'Contrat Intelligent · DIDIT · Portefeuille Souverain',
         },
         {
           index: '04.',
-          title: 'Audits Continus de Disponibilité',
+          title: 'Explorateur de Protocole & Lecture Web',
           summary:
-            'Des preuves légères par défi-réponse vérifient en continu la persistance physique des fragments sans rapatrier ni exposer l’archive complète.',
-          meta: 'Preuves Automatisées · Faible Surcoût',
+            'Véritable réseau ouvert, le protocole permet de rechercher, explorer et lire musiques, vidéos et textes publics directement sur le web, tandis que les fichiers privés restent réservés aux destinataires autorisés.',
+          meta: 'Recherche & Lecture · Accès Public ou Privé',
         },
       ],
       nodeImageAlt: 'Matrice modulaire de stockage optique de précision en grille géométrique',
       sealImageAlt: 'Module prisme cryptographique en aluminium aérospatial et verre optique',
     },
-    benefits: {
-      kicker: 'Avantages Opérationnels',
-      title: 'Conçu pour la durabilité, la prévisibilité et la conformité.',
+    solidity: {
+      kicker: 'Solidité Technique & Pérennité',
+      title: 'Est-ce réel ? Le modèle mathématique de la persistance à 200+ ans.',
       subtitle:
-        'Des atouts techniques concrets pour les équipes d’ingénierie, les responsables conformité et les protocoles décentralisés.',
+        'Minb LongStorage ne repose pas sur des promesses commerciales, mais sur une architecture décentralisée conçue pour durer des siècles. Notre modèle Storage Endowment garantit mathématiquement la disponibilité de vos données sur un réseau d’infrastructure mondial.',
+      formulaCard: {
+        index: '01.',
+        title: 'Formule de Durabilité Endowment',
+        formula: 'Endowment(t) = P₀ × (1 - δ)ᵗ + R(staking)',
+        explanation:
+          'La persistance sur plus de 200 ans est garantie par le modèle Storage Endowment de la couche L1, équilibrant la baisse historique du coût matériel avec le rendement du staking.',
+        variables: [
+          { symbol: 'P₀', meaning: 'Paiement initial unique d’archivage' },
+          {
+            symbol: 'δ (~30%/an)',
+            meaning: 'Taux de déflation historique du coût de stockage matériel (loi de Kryder)',
+          },
+          { symbol: 'R(staking)', meaning: 'Rendement généré par le staking du capital retenu' },
+        ],
+      },
+      poaCard: {
+        index: '02.',
+        title: 'Proof of Access (PoA)',
+        explanation:
+          'Pour miner un nouveau bloc, les nœuds du réseau doivent présenter cryptographiquement un bloc aléatoire du passé. Cela oblige les mineurs à conserver les fichiers anciens et peu populaires (comme vos documents personnels), garantissant une redondance permanente sans serveurs centraux.',
+        meta: 'Preuve Cryptographique · Redondance Permanente',
+      },
+      quote:
+        'En cryptographie nous avons confiance : le système s’autorégule économiquement grâce aux incitations de la théorie des jeux.',
+      stackTitle: 'Infrastructure Technologique & Standards',
+      stackSubtitle:
+        'Couches de stockage, d’identité, de contrats intelligents et de règlement qui soutiennent Minb LongStorage.',
+      prevLabel: 'Faire défiler vers la gauche',
+      nextLabel: 'Faire défiler vers la droite',
+    },
+    benefits: {
+      kicker: 'Capacités & Avantages',
+      title: 'Stocker, chiffrer, explorer, vendre et ancrer une valeur réelle dans vos NFT.',
+      subtitle:
+        'Pensé pour toute personne intéressée par le Web3 ou souhaitant préserver durablement musique, vidéo, texte et archives.',
       items: [
         {
-          title: 'Intégrité Vérifiable à Tout Moment',
+          title: 'Chiffrement & Partage Privé',
           description:
-            'Démontrez aux auditeurs, partenaires ou contrats intelligents qu’un fichier archivé correspond au bit près à son empreinte initiale.',
-          metric: '100% Auditable',
-          context: 'Piste de preuve déterministe',
+            'Protégez textes confidentiels, vidéos privées ou morceaux inédits en AES-256 afin que seul le destinataire autorisé puisse les consulter.',
+          metric: 'AES-256',
+          context: 'Accès privé autorisé',
         },
         {
-          title: 'Suppression du Point de Défaillance Unique',
+          title: 'Explorer & Lire les Contenus Publics sur le Web',
           description:
-            'La diversité géographique et d’opérateurs isole vos archives froides des pannes électriques régionales ou des défaillances matérielles.',
-          metric: 'Parité N+M',
-          context: 'Auto-réparation continue',
+            'Parcourez et écoutez musiques, vidéos, textes et archives publiques sur le réseau Minb LongStorage directement depuis votre navigateur.',
+          metric: 'Explorer & Lire',
+          context: 'Musique · Vidéo · Texte · Archives',
         },
         {
-          title: 'Préservation Long Terme Prévisible',
+          title: 'Vendre Médias & Fichiers sur la Chaîne',
           description:
-            'Dissociez l’engagement d’archivage froid des frais de sortie imprévisibles grâce à des politiques de rétention transparentes.',
-          metric: 'Long Terme',
-          context: 'Rétention pluriannuelle',
+            'Proposez à la vente albums musicaux, œuvres vidéo, écrits ou jeux de données sous la garde de votre contrat intelligent.',
+          metric: 'Vendre & Échanger',
+          context: 'Monétisation directe',
+        },
+        {
+          title: 'Valeur Réelle Stockée dans le NFT',
+          description:
+            'Attribuez une valeur économique réelle et vérifiable à vos fichiers et enregistrez cette valeur au cœur du NFT associé.',
+          metric: 'Valeur NFT',
+          context: 'Actif adossé sur la chaîne',
         },
       ],
-      useCasesTitle: 'Cas d’Usage Principaux',
+      useCasesTitle: 'Formats Pris en Charge & Usages du Réseau',
       useCases: [
         {
-          sector: 'Web3 & État de Protocoles',
-          detail: 'Instantanés de chaîne, historiques de rollups, métadonnées NFT et interfaces décentralisées.',
+          sector: 'Musique & Audio',
+          detail: 'Archivez vos masters en L1 permanent, diffusez-les sur le web ou vendez des éditions NFT.',
         },
         {
-          sector: 'Conformité & Coffres Juridiques',
-          detail: 'Journaux d’audit immuables équivalents WORM, registres financiers et contrats signés.',
+          sector: 'Vidéo & Audiovisuel',
+          detail: 'Conservez vos œuvres vidéo sur le long terme ou partagez des aperçus chiffrés.',
         },
         {
-          sector: 'Recherche & Jeux de Données',
-          detail: 'Corpus d’entraînement IA reproductibles, archives génomiques et mesures scientifiques.',
+          sector: 'Texte, Livres & Documents',
+          detail: 'Publiez manuscrits, articles et registres durables indexés pour la recherche.',
         },
         {
-          sector: 'Reprise après Sinistre Isolée',
-          detail: 'Cibles de sauvegarde hors site immuables et protégées contre les rançongiciels.',
+          sector: 'Pont Web2 → Web3 CID & NFT',
+          detail: 'Importez vos fichiers locaux ou reliez directement vos CID et NFT au contrat intelligent.',
         },
       ],
     },
     contact: {
       kicker: 'Nous Contacter',
-      title: 'Échangez sur vos besoins d’archivage.',
+      title: 'Une question sur Minb LongStorage ?',
       subtitle:
-        'Envoyez une demande technique directement à l’équipe Minb LongStorage via notre relais serveur Mailgun.',
+        'Envoyez une demande technique ou de partenariat directement à l’équipe Minb LongStorage via notre relais serveur Mailgun.',
       channelsTitle: 'Réseaux Officiels',
       channelsNote:
-        'Suivez les annonces, notes d’architecture et actualités communautaires de Minb LongStorage sur nos profils vérifiés.',
+        'Suivez les actualités de Minb LongStorage sur le stockage permanent L1, l’exploration multimédia et les outils Web3.',
       form: {
         nameLabel: 'Nom Complet',
         namePlaceholder: 'Marie Curie',
         emailLabel: 'Adresse E-mail',
         emailPlaceholder: 'vous@organisation.com',
-        orgLabel: 'Organisation (Optionnel)',
-        orgPlaceholder: 'Protocole, Laboratoire ou Entreprise',
+        orgLabel: 'Organisation ou Projet (Optionnel)',
+        orgPlaceholder: 'Projet Web3, Studio ou Archive Personnelle',
         topicLabel: 'Sujet de la Demande',
         topics: [
-          'Briefing Technique & Architecture',
-          'Intégration Web3 / Archive de Protocole',
-          'Préservation Longue Durée Entreprise',
-          'Partenariat ou Presse',
+          'Stockage Permanent L1 (200+ Ans)',
+          'Migration Web2 vers Web3 (Fichiers / CID / NFT)',
+          'Publication & Vente (Musique, Vidéo, Texte)',
+          'Contrat Intelligent, DIDIT & Portefeuille',
         ],
         messageLabel: 'Message',
         messagePlaceholder:
-          'Précisez le volume de données, la durée de rétention ou vos questions d’intégration...',
+          'Décrivez vos contenus (musique, vidéo, texte), vos besoins L1 ou vos questions sur le protocole...',
         submitIdle: 'Envoyer via Mailgun',
         submitSending: 'Envoi en cours...',
         successTitle: 'Message transmis avec succès',
@@ -464,7 +580,8 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       },
     },
     footer: {
-      tagline: 'Préservation cryptographique des données à long terme et infrastructure d’archivage vérifiable.',
+      tagline:
+        'Réseau et protocole décentralisés pour le stockage permanent L1 (200+ ans), l’option L2, la lecture multimédia Web3, l’identité DIDIT et la valeur NFT.',
       socialTitle: 'Réseaux',
       navigationTitle: 'Sections',
       languageTitle: 'Langue',
@@ -476,161 +593,205 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     nav: {
       overview: 'Überblick',
       architecture: 'Architektur',
+      solidity: 'Beständigkeit',
       benefits: 'Vorteile',
       contact: 'Kontakt',
       cta: 'Briefing Anfragen',
     },
     hero: {
-      kicker: 'Web3 & Enterprise Langzeitarchivierung',
-      title: 'Dauerhafte Datenspeicherung mit kryptografischer Gewissheit.',
+      kicker: 'Permanentes Web3-Speicherprotokoll · L1-Beständigkeit · DIDIT & NFT',
+      title: 'Permanentes Langzeitspeicher- und Entdeckungsprotokoll.',
       subtitle:
-        'Minb LongStorage bewahrt kritische Datensätze, digitale Nachweise und unveränderliche Archive über verteilte Speicherknoten hinweg—überprüfbar ohne Vertrauen in einen einzelnen Anbieter.',
+        'Minb LongStorage ist ein vollständiges Netzwerk und Protokoll rund um permanenten Layer-1-Speicher (200+ Jahre) mit optionalem erneuerbarem Layer-2-Pinning (1–5 Jahre). Speichern, entdecken, abspielen oder verkaufen Sie Musik, Videos, Texte und Dokumente—von Web2-Uploads bis zu direkten CID/SID- und NFT-Verknüpfungen.',
       primaryCta: 'Technische Anfrage Senden',
       secondaryCta: 'Architektur Entdecken',
       shareLabel: 'Teilen',
       shareCopied: 'Link kopiert',
-      shareText: 'Minb LongStorage — Kryptografische Langzeit-Datenspeicherung und unveränderliche Archivinfrastruktur.',
+      shareText:
+        'Minb LongStorage — Permanentes L1-Speicherprotokoll (200+ Jahre) mit Web2-zu-Web3-Brücke, Musik/Video/Text-Wiedergabe, DIDIT-Identität und NFT-Wert.',
       imageAlt: 'Minimalistischer Datenarchiv-Korridor mit Speichermodulen aus gebürstetem Aluminium',
     },
     specs: [
       {
-        value: '11 Neunen',
-        label: 'Haltbarkeitsziel',
-        detail: 'Erasure-Coding-Parität über unabhängige Knoten',
+        value: '200+ Jahre',
+        label: 'Permanenter L1-Kern',
+        detail: 'Einmaliges Storage Endowment mit Proof of Access',
       },
       {
-        value: 'SHA-256',
-        label: 'Kryptografische Versiegelung',
-        detail: 'Inhaltsadressierte Verifizierung für jedes Objekt',
+        value: '1–5 Jahre',
+        label: 'Optionale L2-Schicht',
+        detail: 'Erneuerbare IPFS/Edge-Zyklen für aktiven Kurzzeitbedarf',
       },
       {
-        value: 'Zero-Trust',
-        label: 'Client-Verschlüsselung',
-        detail: 'Schlüssel verbleiben ausschließlich in Ihrer Obhut',
+        value: 'Web2 → Web3',
+        label: 'Medien, CID/SID & NFT',
+        detail: 'Musik, Video, Text, Dokumente oder bestehende Web3-Links',
       },
       {
-        value: 'Multi-Region',
-        label: 'Souveräne Redundanz',
-        detail: 'Resistent gegen Ausfälle einzelner Rechenzentren',
+        value: 'Wallet + DIDIT',
+        label: 'Protokollsicherheit',
+        detail: 'Smart-Contract-Eigentum mit DIDIT-Identitätsprüfung',
       },
     ],
     overview: {
-      kicker: 'Was ist Minb LongStorage',
-      title: 'Langzeitarchivierung ohne Anbieterbindung oder schleichenden Datenverfall.',
+      kicker: 'Ein Vollständiges Netzwerk & Protokoll',
+      title: 'Gebaut für permanente Bewahrung, offene Inhaltsentdeckung und Web3-Eigentum.',
       description:
-        'Herkömmliche Cloud-Speicher sind auf kurzfristige Zugriffe ausgelegt und setzen mehrjährige Archive stiller Bit-Korruption, unklaren Preissteigerungen und Einzelausfällen aus. Minb LongStorage kombiniert deterministische kryptografische Versiegelung mit dezentraler Redundanz, damit Ihre Daten über Jahrzehnte integer und abrufbar bleiben.',
+        'Minb LongStorage ist mehr als reiner Speicherplatz: Es bildet ein dezentrales Netzwerk und Protokoll, in dem Nutzer alle Arten von Inhalten—Musik, Videos, Texte und Archive—speichern, durchsuchen und abspielen können. Migrieren Sie nahtlos aus Web2 oder verknüpfen Sie CIDs/SIDs und NFTs direkt mit Smart Contract, DIDIT-Prüfung und Ihrem Wallet.',
     },
     architecture: {
-      kicker: 'Technische Architektur',
-      title: 'Vier Engineering-Ebenen schützen jedes gespeicherte Byte.',
+      kicker: 'Protokollarchitektur',
+      title: 'Jahrhunderte-Beständigkeit in L1 mit optionaler L2-Flexibilität.',
       subtitle:
-        'Entwickelt für Unternehmen und Web3-Projekte, die mathematische Integritätsbeweise statt bloßer Vertragsversprechen benötigen.',
+        'Während Layer 2 optional erneuerbare 1–5-Jahres-Zyklen abdeckt, liegt die eigentliche Stärke in unserem permanenten Layer-1-Speicher über Jahrhunderte hinweg.',
       cards: [
         {
           index: '01.',
-          title: 'Inhaltsadressierte Unveränderlichkeit',
+          title: 'Permanentes L1 (200+ Jahre) & Optionales L2 (1–5 Jahre)',
           summary:
-            'Jede Datei und jeder Snapshot wird beim Import gehasht, um eine deterministische Merkle-Root zu erzeugen. Schon die Änderung eines einzelnen Bits macht die Signatur ungültig und startet die Reparatur.',
-          meta: 'Merkle-Beweise · Unveränderlicher Hash',
+            'Unser Kernangebot Layer 1 nutzt Arweave- und Irys-Endowment-Ökonomie für dauerhafte 200+ Jahre ohne laufende Verlängerung. Layer 2 steht optional für erneuerbare 1–5-Jahres-IPFS-Zyklen bereit.',
+          meta: 'Permanentes L1 Endowment · Optionale L2-Schicht',
         },
         {
           index: '02.',
-          title: 'Verteiltes Erasure-Coding-Sharding',
+          title: 'Musik, Video, Text & Direkte CID / NFT-Anbindung',
           summary:
-            'Nutzdaten werden in verschlüsselte Shards mit konfigurierbarer Parität zerlegt. Selbst beim gleichzeitigen Ausfall mehrerer Knoten bleiben die Daten vollständig rekonstruierbar.',
-          meta: 'Reed-Solomon · Geo-Verteilt',
+            'Speichern und verkaufen Sie vielfältige Dateiformate: Audiospuren, Videos, Bücher, Textdokumente oder Datensätze. Laden Sie aus Web2 hoch oder binden Sie bestehende CIDs/SIDs und NFTs direkt an.',
+          meta: 'Musik · Video · Text · Web2 & Web3',
         },
         {
           index: '03.',
-          title: 'Zero-Knowledge-Schlüsselverwaltung',
+          title: 'Smart Contract, Wallet & DIDIT-Identität',
           summary:
-            'Die Verschlüsselung erfolgt lokal, bevor Daten Ihre Umgebung verlassen. Speicherbetreiber halten ausschließlich verifizierbaren Geheimtext.',
-          meta: 'AES-256-GCM · Kundenschlüssel',
+            'Jeder Nutzer interagiert über einen eigenen Smart Contract. Zugriff, EIP-712-Signaturen und Sicherheit liegen in Ihrem Wallet, gestärkt durch DIDIT-Identitätsprüfung.',
+          meta: 'Smart Contract · DIDIT · Eigenes Wallet',
         },
         {
           index: '04.',
-          title: 'Kontinuierliche Verfügbarkeits-Audits',
+          title: 'Offener Protokoll-Explorer & Web-Wiedergabe',
           summary:
-            'Leichtgewichtige Challenge-Response-Nachweise prüfen fortlaufend die physische Persistenz über alle Knoten hinweg, ohne komplette Archive herunterzuladen.',
-          meta: 'Automatisierte Beweise · Geringer Overhead',
+            'Als vollständiges Netzwerk lassen sich öffentliche Musik, Videos und Texte direkt im Web suchen, entdecken und abspielen—während private Dateien ausschließlich berechtigten Empfängern zugänglich bleiben.',
+          meta: 'Suchen & Abspielen · Öffentlicher oder Privater Zugriff',
         },
       ],
       nodeImageAlt: 'Präzisions-Speicherarray mit optischen Modulen in geometrischem Raster',
       sealImageAlt: 'Kryptografisches Prismenmodul aus Luftfahrt-Aluminium und optischem Glas',
     },
-    benefits: {
-      kicker: 'Operative Vorteile',
-      title: 'Gebaut für Langlebigkeit, Planbarkeit und Audit-Sicherheit.',
+    solidity: {
+      kicker: 'Technische Solidität & Beständigkeit',
+      title: 'Ist das wahr? Das mathematische Modell hinter 200+ Jahren Persistenz.',
       subtitle:
-        'Klare technische Vorteile für Engineering-Teams, Compliance-Verantwortliche und dezentrale Anwendungen.',
+        'Minb LongStorage verlässt sich nicht auf kommerzielle Versprechen, sondern auf eine dezentrale Speicherarchitektur für Jahrhunderte. Unser Storage-Endowment-Modell garantiert die Verfügbarkeit Ihrer Daten mathematisch über eine erstklassige Infrastruktur.',
+      formulaCard: {
+        index: '01.',
+        title: 'Formel für Endowment-Nachhaltigkeit',
+        formula: 'Endowment(t) = P₀ × (1 - δ)ᵗ + R(staking)',
+        explanation:
+          'Die Beständigkeit über 200+ Jahre wird durch das Storage-Endowment-Modell unserer L1-Schicht gewährleistet, indem Hardware-Deflation und Staking-Erträge ausgeglichen werden.',
+        variables: [
+          { symbol: 'P₀', meaning: 'Einmalige Anfangszahlung für die Archivierung' },
+          {
+            symbol: 'δ (~30%/J.)',
+            meaning: 'Historische Deflationsrate der Hardware-Speicherkosten nach Kryders Gesetz',
+          },
+          { symbol: 'R(staking)', meaning: 'Ertrag aus dem Staking des gebundenen Kapitals' },
+        ],
+      },
+      poaCard: {
+        index: '02.',
+        title: 'Proof of Access (PoA)',
+        explanation:
+          'Um einen neuen Block zu minen, müssen Netzwerkknoten kryptografisch einen zufälligen Block aus der Vergangenheit vorweisen. Dies zwingt Miner dazu, alte und selten abgerufene Dateien (wie Ihre persönlichen Dokumente) dauerhaft vorzuhalten—ohne zentrale Server.',
+        meta: 'Kryptografischer Nachweis · Dauerhafte Redundanz',
+      },
+      quote:
+        'Auf Kryptografie vertrauen wir: Das System reguliert sich wirtschaftlich selbst durch spieltheoretische Anreize.',
+      stackTitle: 'Technologische Infrastruktur & Standards',
+      stackSubtitle:
+        'Erstklassige Speicher-, Identitäts-, Smart-Contract- und Abwicklungsschichten hinter Minb LongStorage.',
+      prevLabel: 'Technologien nach links scrollen',
+      nextLabel: 'Technologien nach rechts scrollen',
+    },
+    benefits: {
+      kicker: 'Funktionen & Vorteile',
+      title: 'Speichern, verschlüsseln, entdecken, verkaufen und realen Wert im NFT sichern.',
+      subtitle:
+        'Entwickelt für Web3-Interessierte und alle, die Musik, Videos, Texte und digitale Werke dauerhaft bewahren möchten.',
       items: [
         {
-          title: 'Jederzeit Verifizierbare Integrität',
+          title: 'Verschlüsseln & Privat Teilen',
           description:
-            'Beweisen Sie Prüfern, Partnern oder Smart Contracts, dass ein archiviertes Objekt bitgenau seinem ursprünglichen Hash entspricht.',
-          metric: '100% Auditierbar',
-          context: 'Deterministische Beweiskette',
+            'Schützen Sie vertrauliche Texte, private Videos oder unveröffentlichte Musik per AES-256-Verschlüsselung, sodass nur berechtigte Empfänger Zugriff haben.',
+          metric: 'AES-256',
+          context: 'Privater Wallet-Zugriff',
         },
         {
-          title: 'Keine Single-Point-of-Failure-Risiken',
+          title: 'Öffentliche Inhalte im Web Entdecken & Abspielen',
           description:
-            'Geografische und Betreiber-Vielfalt isoliert Ihre Cold-Storage-Bestände vor Stromausfällen, Hardware-Defekten oder Lock-in.',
-          metric: 'N+M Parität',
-          context: 'Automatische Selbstheilung',
+            'Durchsuchen und streamen Sie öffentliche Musik, Videos, Texte und Archive im Minb LongStorage Netzwerk direkt im Browser.',
+          metric: 'Entdecken & Abspielen',
+          context: 'Musik · Video · Text · Archive',
         },
         {
-          title: 'Planbare Langzeit-Aufbewahrung',
+          title: 'Digitale Medien & Dateien On-Chain Verkaufen',
           description:
-            'Trennen Sie langfristige Archivierungszusagen von unberechenbaren Egress-Gebühren durch transparente Aufbewahrungsrichtlinien.',
-          metric: 'Langfristig',
-          context: 'Mehrjährige Aufbewahrung',
+            'Verkaufen Sie Musikveröffentlichungen, Videoproduktionen, Texte oder Datensätze direkt über Ihren Smart Contract.',
+          metric: 'Verkaufen & Handeln',
+          context: 'Direkte Monetarisierung',
+        },
+        {
+          title: 'Realer Wert im NFT Gespeichert',
+          description:
+            'Weisen Sie Ihren gespeicherten Dateien einen realen wirtschaftlichen Wert zu und verankern Sie diesen direkt im zugehörigen NFT.',
+          metric: 'NFT-Wert',
+          context: 'On-Chain hinterlegter Wert',
         },
       ],
-      useCasesTitle: 'Zentrale Einsatzszenarien',
+      useCasesTitle: 'Unterstützte Formate & Netzwerkszenarien',
       useCases: [
         {
-          sector: 'Web3 & Protokoll-Zustände',
-          detail: 'Chain-Snapshots, Rollup-Historien, NFT-Metadaten und dezentrale Frontend-Pakete.',
+          sector: 'Musik & Audio',
+          detail: 'Master-Tracks dauerhaft auf L1 sichern, im Web streamen oder als NFT verkaufen.',
         },
         {
-          sector: 'Compliance & Rechtsarchive',
-          detail: 'WORM-äquivalente Audit-Logs, Finanzbücher und digital signierte Verträge.',
+          sector: 'Video & Filmarchive',
+          detail: 'Hochwertige Videodateien über Jahrhunderte bewahren oder verschlüsselt teilen.',
         },
         {
-          sector: 'Forschung & Datensätze',
-          detail: 'Reproduzierbare KI-Trainingskorpora, Genomdaten und wissenschaftliche Messreihen.',
+          sector: 'Texte, Bücher & Nachweise',
+          detail: 'Manuskripte, Artikel und Dokumente dauerhaft speichern und durchsuchbar machen.',
         },
         {
-          sector: 'Isolierte Notfallwiederherstellung',
-          detail: 'Unveränderliche Off-Site-Backup-Ziele mit Schutz gegen Ransomware-Manipulation.',
+          sector: 'Web2 → Web3 CID & NFTs',
+          detail: 'Lokale Dateien migrieren oder bestehende CIDs/NFTs direkt an Ihren Smart Contract binden.',
         },
       ],
     },
     contact: {
       kicker: 'Kontakt Aufnehmen',
-      title: 'Sprechen Sie über Ihre Archivanforderungen.',
+      title: 'Fragen zu Minb LongStorage?',
       subtitle:
-        'Senden Sie eine technische Anfrage direkt an das Minb LongStorage Team. Der Versand erfolgt über unseren serverseitigen Mailgun-Relay.',
+        'Senden Sie eine technische Anfrage oder Kooperationsanfrage direkt über unseren serverseitigen Mailgun-Relay an das Minb LongStorage Team.',
       channelsTitle: 'Offizielle Kanäle',
       channelsNote:
-        'Verfolgen Sie Ankündigungen, Architektur-Updates und Community-Beiträge von Minb LongStorage auf unseren verifizierten Profilen.',
+        'Verfolgen Sie Neuigkeiten von Minb LongStorage rund um permanenten L1-Speicher, Web3-Medienwiedergabe und Smart Contracts.',
       form: {
         nameLabel: 'Vollständiger Name',
         namePlaceholder: 'Konrad Zuse',
         emailLabel: 'E-Mail-Adresse',
         emailPlaceholder: 'sie@organisation.de',
-        orgLabel: 'Organisation (Optional)',
-        orgPlaceholder: 'Protokoll, Forschungslabor oder Unternehmen',
+        orgLabel: 'Organisation oder Projekt (Optional)',
+        orgPlaceholder: 'Web3-Projekt, Studio oder Privates Archiv',
         topicLabel: 'Thema der Anfrage',
         topics: [
-          'Architektur & Technisches Briefing',
-          'Web3 / Protokoll-Archivintegration',
-          'Enterprise Langzeitarchivierung',
-          'Partnerschaft oder Presseanfrage',
+          'Permanenter L1-Speicher (200+ Jahre)',
+          'Web2-zu-Web3 Migration (Dateien / CID / NFT)',
+          'Musik, Video & Text Veröffentlichen / Verkaufen',
+          'Smart Contract, DIDIT & Wallet-Integration',
         ],
         messageLabel: 'Nachricht',
         messagePlaceholder:
-          'Beschreiben Sie Datenvolumen, Aufbewahrungsdauer oder Integrationsfragen...',
+          'Beschreiben Sie Ihre Inhalte (Musik, Video, Text), gewünschte L1-Dauer oder Fragen zum Protokoll...',
         submitIdle: 'Über Mailgun Senden',
         submitSending: 'Nachricht wird gesendet...',
         successTitle: 'Anfrage erfolgreich übermittelt',
@@ -649,7 +810,8 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       },
     },
     footer: {
-      tagline: 'Kryptografische Langzeit-Datenspeicherung und verifizierbare Archivinfrastruktur.',
+      tagline:
+        'Dezentrales Netzwerk und Protokoll für permanenten L1-Speicher (200+ Jahre), optionale L2-Schicht, Web3-Medienwiedergabe, DIDIT-Identität und NFT-Wert.',
       socialTitle: 'Kanäle',
       navigationTitle: 'Bereiche',
       languageTitle: 'Sprache',
