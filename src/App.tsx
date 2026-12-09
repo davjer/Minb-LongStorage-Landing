@@ -25,9 +25,9 @@ export default function App() {
   }, [language]);
 
   async function handleShare() {
-    const shareUrl = window.location.href;
+    const shareUrl = 'https://longstorage.app';
     const shareData = {
-      title: 'Minb LongStorage',
+      title: 'longstorage · MInB Coming Soon',
       text: t.hero.shareText,
       url: shareUrl,
     };
@@ -71,7 +71,7 @@ export default function App() {
             href="#top"
             className="text-lg font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E40AF]"
           >
-            Minb LongStorage
+            longstorage
           </a>
 
           {/* Zone 2: 4 Concise Single-Line Navigation Links */}
@@ -165,6 +165,7 @@ export default function App() {
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 max-w-xl">
                 {t.hero.subtitle}
               </p>
+              <p className="mt-3 text-sm font-medium text-[#1E40AF]">{t.hero.comingSoonNote}</p>
 
               <div className="mt-8 flex flex-wrap items-center gap-5">
                 <a
@@ -201,7 +202,7 @@ export default function App() {
                 <ResilientImage
                   src={HERO_IMAGE}
                   alt={t.hero.imageAlt}
-                  fallbackTitle="Minb LongStorage Archival Infrastructure"
+                  fallbackTitle="longstorage · MInB Archival Infrastructure"
                   className="w-full h-full lg:h-full object-cover aspect-video lg:aspect-auto"
                 />
               </div>
@@ -232,10 +233,18 @@ export default function App() {
                   {t.overview.title}
                 </h2>
               </div>
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-7 space-y-6">
                 <p className="text-base leading-[1.7] text-slate-600 max-w-2xl">
                   {t.overview.description}
                 </p>
+                <div className="p-6 bg-[#F8FAFC] border border-slate-200 rounded-xl max-w-2xl">
+                  <h3 className="text-base font-semibold text-[#0F172A]">
+                    {t.overview.launchHighlightTitle}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {t.overview.launchHighlightBody}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -540,8 +549,17 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-5">
               <div className="text-base font-bold tracking-tight text-[#0F172A]">
-                Minb LongStorage
+                longstorage
               </div>
+              <a
+                href="https://longstorage.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center gap-1 text-xs font-mono text-[#1E40AF] hover:underline underline-offset-4"
+              >
+                <span>longstorage.app</span>
+                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              </a>
               <p className="mt-2 text-sm leading-relaxed text-slate-500 max-w-sm">
                 {t.footer.tagline}
               </p>

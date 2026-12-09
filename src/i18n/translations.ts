@@ -14,6 +14,7 @@ export interface TranslationSchema {
     kicker: string;
     title: string;
     subtitle: string;
+    comingSoonNote: string;
     primaryCta: string;
     secondaryCta: string;
     shareLabel: string;
@@ -30,6 +31,8 @@ export interface TranslationSchema {
     kicker: string;
     title: string;
     description: string;
+    launchHighlightTitle: string;
+    launchHighlightBody: string;
   };
   architecture: {
     kicker: string;
@@ -136,22 +139,28 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       solidity: 'Persistence',
       benefits: 'Benefits',
       contact: 'Contact',
-      cta: 'Request Briefing',
+      cta: 'Join MInB Waitlist',
     },
     hero: {
-      kicker: 'Permanent Web3 Storage Protocol · L1 Endurance · DIDIT & NFT Custody',
-      title: 'Permanent long-term storage and discovery protocol.',
+      kicker: 'longstorage.app · Upcoming Launch: MInB',
+      title: 'Mint on-chain assets backed by permanent storage.',
       subtitle:
-        'Minb LongStorage is a decentralized network and protocol built around permanent Layer 1 archival storage (200+ years), with optional renewable Layer 2 pinning (1–5 years). Store, explore, play, or sell music, video, text, and documents—from Web2 uploads to direct CID/SID and NFT links.',
-      primaryCta: 'Start a Technical Inquiry',
+        'Welcome to longstorage—introducing the upcoming launch of MInB, a protocol inviting you to mint permanent storage NFTs and cryptographic on-chain records. Preserve, explore, play, or sell music, video, text, and archives across 200+ year L1 storage and optional L2 pinning.',
+      comingSoonNote: 'Coming Soon: MInB — On-Chain Minting & Permanent Storage Protocol',
+      primaryCta: 'Request Early Briefing',
       secondaryCta: 'Explore Architecture',
       shareLabel: 'Share',
       shareCopied: 'Link copied',
       shareText:
-        'Minb LongStorage — Permanent L1 storage protocol (200+ yrs) with Web2-to-Web3 bridge, music/video/text discovery, DIDIT identity, and NFT value.',
+        'longstorage (https://longstorage.app) — Upcoming launch of MInB: mint on-chain assets and NFTs backed by permanent long-term storage.',
       imageAlt: 'Minimalist data archival corridor with brushed aluminum storage monoliths',
     },
     specs: [
+      {
+        value: 'MInB',
+        label: 'Coming Soon',
+        detail: 'Mint permanent storage NFTs and on-chain records',
+      },
       {
         value: '200+ Yrs',
         label: 'Permanent L1 Flagship',
@@ -163,27 +172,25 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         detail: 'Renewable IPFS/edge cycles for active short-term use',
       },
       {
-        value: 'Web2 → Web3',
-        label: 'Media, CID/SID & NFT',
-        detail: 'Music, video, text, documents, or existing Web3 links',
-      },
-      {
         value: 'Wallet + DIDIT',
-        label: 'Protocol Security',
+        label: 'Verified Self-Custody',
         detail: 'Smart contract ownership with DIDIT identity check',
       },
     ],
     overview: {
-      kicker: 'A Complete Network & Protocol',
-      title: 'Built for permanent preservation, open content exploration, and Web3 ownership.',
+      kicker: 'Upcoming Launch · MInB on longstorage.app',
+      title: 'Minting on-chain records backed by verifiable, centuries-scale storage.',
       description:
-        'More than passive cloud space, Minb LongStorage operates as a unified network and protocol where users store, explore, and play all types of media—music, video, text, and archives. Migrate seamlessly from Web2 by uploading files or connect directly in Web3 via CID/SID or NFT, backed by a smart contract, DIDIT identity validation, and your own wallet.',
+        'longstorage is the gateway to the upcoming MInB protocol—a complete decentralized network inviting creators, developers, and institutions to mint permanent storage NFTs and establish lasting digital custody. Upload traditional Web2 files or link existing Web3 CIDs, SIDs, and NFTs directly through your smart contract, DIDIT identity verification, and personal wallet.',
+      launchHighlightTitle: 'Coming Soon: MInB Protocol Launch',
+      launchHighlightBody:
+        'MInB connects on-chain minting directly with sustainable archival economics. Whether you want to safeguard music, video, text, or critical records, MInB anchors every minted asset to permanent, discoverable, or privately encrypted storage.',
     },
     architecture: {
       kicker: 'Protocol Architecture',
       title: 'Centuries-scale L1 permanence with optional L2 flexibility.',
       subtitle:
-        'While optional Layer 2 pinning handles renewable 1–5 year cycles, our core attraction is permanent Layer 1 storage engineered to outlast centralized platforms.',
+        'While optional Layer 2 pinning handles renewable 1–5 year cycles, the core attraction of longstorage and MInB is permanent Layer 1 storage engineered to outlast centralized platforms.',
       cards: [
         {
           index: '01.',
@@ -221,7 +228,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       kicker: 'Technical Solidity & Persistence',
       title: 'Is it true? The mathematical model behind 200+ year persistence.',
       subtitle:
-        'Minb LongStorage relies not on commercial promises, but on a decentralized persistence architecture designed to last centuries. Our Storage Endowment model mathematically guarantees the availability of your data across a world-class infrastructure network.',
+        'longstorage and the upcoming MInB network rely not on commercial promises, but on a decentralized persistence architecture designed to last centuries. Our Storage Endowment model mathematically guarantees data availability across a world-class infrastructure network.',
       formulaCard: {
         index: '01.',
         title: 'Endowment Sustainability Formula',
@@ -248,13 +255,13 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         'In cryptography we trust: the system self-regulates economically through game-theory incentives.',
       stackTitle: 'Technological Infrastructure & Standards',
       stackSubtitle:
-        'World-class storage, identity, smart contract, and settlement layers powering Minb LongStorage.',
+        'World-class storage, identity, smart contract, and settlement layers powering longstorage and MInB.',
       prevLabel: 'Scroll technologies left',
       nextLabel: 'Scroll technologies right',
     },
     benefits: {
       kicker: 'Capabilities & Benefits',
-      title: 'Store, encrypt, explore, sell, and anchor real value in NFTs.',
+      title: 'Mint, encrypt, explore, sell, and store real value in NFTs.',
       subtitle:
         'Designed for anyone passionate about Web3 or seeking permanent preservation for music, video, text, and digital records.',
       items: [
@@ -268,7 +275,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         {
           title: 'Explore & Play Public Content on the Web',
           description:
-            'Discover and stream public music, video, text, and archival collections across the Minb LongStorage protocol directly from any browser.',
+            'Discover and stream public music, video, text, and archival collections across the longstorage / MInB protocol directly from any browser.',
           metric: 'Explore & Play',
           context: 'Music · Video · Text · Archives',
         },
@@ -308,13 +315,13 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       ],
     },
     contact: {
-      kicker: 'Connect With Us',
-      title: 'Questions about Minb LongStorage?',
+      kicker: 'MInB Early Access & Inquiries',
+      title: 'Stay connected for the upcoming MInB launch.',
       subtitle:
-        'Send a technical or partnership inquiry directly to the Minb LongStorage team via our server-side Mailgun relay.',
-      channelsTitle: 'Official Channels',
+        'Send an early-access request or technical inquiry to the longstorage team via our server-side Mailgun relay.',
+      channelsTitle: 'Official Channels · longstorage.app',
       channelsNote:
-        'Follow Minb LongStorage updates on permanent L1 storage, Web3 media discovery, smart contracts, and protocol releases.',
+        'Follow announcements for the upcoming MInB launch, on-chain asset minting tools, and permanent L1 storage releases.',
       form: {
         nameLabel: 'Full Name',
         namePlaceholder: 'Ada Lovelace',
@@ -324,14 +331,14 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         orgPlaceholder: 'Web3 Project, Studio, or Personal Archive',
         topicLabel: 'Inquiry Topic',
         topics: [
+          'Upcoming MInB Launch & Early Access',
           'Permanent L1 Storage (200+ Years)',
-          'Web2 to Web3 File, CID & NFT Migration',
+          'Web2 to Web3 File, CID & NFT Minting',
           'Music, Video & Text Publishing / Sales',
-          'Smart Contract, DIDIT & Wallet Integration',
         ],
         messageLabel: 'Message',
         messagePlaceholder:
-          'Tell us what media or files you want to preserve, explore, or sell, or ask about our L1 endowment model...',
+          'Tell us about your interest in MInB, what media or files you want to preserve, or any integration questions...',
         submitIdle: 'Send Inquiry via Mailgun',
         submitSending: 'Dispatching Message...',
         successTitle: 'Inquiry dispatched successfully',
@@ -351,11 +358,11 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     footer: {
       tagline:
-        'Decentralized network and protocol for permanent L1 storage (200+ yrs), optional L2 pinning, Web3 media playback, DIDIT identity, and NFT value.',
+        'longstorage (longstorage.app) — Introducing the upcoming MInB launch to mint on-chain assets backed by permanent L1 long-term storage.',
       socialTitle: 'Social',
       navigationTitle: 'Sections',
       languageTitle: 'Language',
-      copyright: 'Minb LongStorage. All rights reserved.',
+      copyright: 'longstorage · longstorage.app · MInB Coming Soon.',
     },
   },
   fr: {
@@ -366,22 +373,28 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       solidity: 'Pérennité',
       benefits: 'Avantages',
       contact: 'Contact',
-      cta: 'Demander un Briefing',
+      cta: 'Accès Anticipé MInB',
     },
     hero: {
-      kicker: 'Protocole de Stockage Permanent Web3 · Couche L1 · DIDIT & NFT',
-      title: 'Protocole de stockage permanent et d’exploration Web3.',
+      kicker: 'longstorage.app · Prochain Lancement : MInB',
+      title: 'Mintez des actifs on-chain adossés au stockage permanent.',
       subtitle:
-        'Minb LongStorage est un réseau et un protocole conçus autour du stockage permanent en couche L1 (200+ ans), avec option renouvelable en couche L2 (1–5 ans). Stockez, explorez, lisez ou vendez musique, vidéo, texte et archives—du Web2 au Web3 par CID/SID et NFT.',
-      primaryCta: 'Envoyer une Demande Technique',
+        'Bienvenue sur longstorage—présentation du prochain lancement de MInB, le protocole qui vous invite à minter des NFTs de stockage permanent et des registres on-chain. Préservez, explorez, lisez ou vendez musique, vidéo, texte et archives en L1 (200+ ans) ou L2 optionnel.',
+      comingSoonNote: 'Prochainement : MInB — Protocole de Minting On-Chain & Stockage Permanent',
+      primaryCta: 'Demander un Accès Anticipé',
       secondaryCta: 'Explorer l’Architecture',
       shareLabel: 'Partager',
       shareCopied: 'Lien copié',
       shareText:
-        'Minb LongStorage — Protocole de stockage permanent L1 (200+ ans), pont Web2-Web3, lecture musique/vidéo/texte, identité DIDIT et valeur NFT.',
+        'longstorage (https://longstorage.app) — Prochain lancement de MInB : mintez des actifs on-chain et NFTs adossés au stockage permanent.',
       imageAlt: 'Couloir minimaliste d’archivage de données avec baies en aluminium brossé',
     },
     specs: [
+      {
+        value: 'MInB',
+        label: 'Prochainement',
+        detail: 'Mintez des NFTs de stockage permanent et preuves on-chain',
+      },
       {
         value: '200+ Ans',
         label: 'L1 Permanent Phare',
@@ -393,27 +406,25 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         detail: 'Cycles IPFS/edge flexibles pour besoins actifs',
       },
       {
-        value: 'Web2 → Web3',
-        label: 'Médias, CID/SID & NFT',
-        detail: 'Musique, vidéo, texte ou liens Web3 existants',
-      },
-      {
         value: 'Wallet + DIDIT',
-        label: 'Sécurité Protocole',
+        label: 'Garde Vérifiée',
         detail: 'Contrat intelligent avec vérification d’identité DIDIT',
       },
     ],
     overview: {
-      kicker: 'Un Réseau et un Protocole Complets',
-      title: 'Conçu pour la préservation permanente, l’exploration de contenus et la souveraineté Web3.',
+      kicker: 'Lancement à Venir · MInB sur longstorage.app',
+      title: 'Minter des registres on-chain garantis sur des siècles.',
       description:
-        'Bien plus qu’un simple espace de stockage, Minb LongStorage forme un réseau et un protocole où chacun peut déposer, explorer et lire tout type de contenu—musique, vidéo, texte et documents. Migrez depuis le Web2 ou connectez vos CID/SID et NFT directement sous contrat intelligent, identité DIDIT et portefeuille personnel.',
+        'longstorage est la porte d’entrée du futur protocole MInB—un réseau complet invitant créateurs, développeurs et organisations à minter des NFTs de stockage permanent et établir une garde numérique durable. Importez des fichiers Web2 ou liez directement vos CID, SID et NFT sous contrat intelligent, identité DIDIT et portefeuille personnel.',
+      launchHighlightTitle: 'Prochainement : Lancement du Protocole MInB',
+      launchHighlightBody:
+        'MInB associe le minting on-chain à une économie d’archivage pérenne. Musique, vidéo, texte ou documents critiques : chaque actif minté est ancré à un stockage permanent, explorable ou chiffré en privé.',
     },
     architecture: {
       kicker: 'Architecture du Protocole',
       title: 'Permanence L1 sur plusieurs siècles et souplesse optionnelle L2.',
       subtitle:
-        'Si la couche L2 offre en option des cycles renouvelables de 1 à 5 ans, le véritable atout du protocole réside dans le stockage permanent L1 conçu pour traverser les siècles.',
+        'Si la couche L2 offre en option des cycles renouvelables de 1 à 5 ans, le véritable atout de longstorage et MInB réside dans le stockage permanent L1 conçu pour traverser les siècles.',
       cards: [
         {
           index: '01.',
@@ -451,7 +462,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       kicker: 'Solidité Technique & Pérennité',
       title: 'Est-ce réel ? Le modèle mathématique de la persistance à 200+ ans.',
       subtitle:
-        'Minb LongStorage ne repose pas sur des promesses commerciales, mais sur une architecture décentralisée conçue pour durer des siècles. Notre modèle Storage Endowment garantit mathématiquement la disponibilité de vos données sur un réseau d’infrastructure mondial.',
+        'longstorage et le futur réseau MInB ne reposent pas sur des promesses commerciales, mais sur une architecture décentralisée conçue pour durer des siècles. Notre modèle Storage Endowment garantit mathématiquement la disponibilité de vos données.',
       formulaCard: {
         index: '01.',
         title: 'Formule de Durabilité Endowment',
@@ -478,13 +489,13 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         'En cryptographie nous avons confiance : le système s’autorégule économiquement grâce aux incitations de la théorie des jeux.',
       stackTitle: 'Infrastructure Technologique & Standards',
       stackSubtitle:
-        'Couches de stockage, d’identité, de contrats intelligents et de règlement qui soutiennent Minb LongStorage.',
+        'Couches de stockage, d’identité, de contrats intelligents et de règlement qui soutiennent longstorage et MInB.',
       prevLabel: 'Faire défiler vers la gauche',
       nextLabel: 'Faire défiler vers la droite',
     },
     benefits: {
       kicker: 'Capacités & Avantages',
-      title: 'Stocker, chiffrer, explorer, vendre et ancrer une valeur réelle dans vos NFT.',
+      title: 'Minter, chiffrer, explorer, vendre et ancrer une valeur réelle dans vos NFT.',
       subtitle:
         'Pensé pour toute personne intéressée par le Web3 ou souhaitant préserver durablement musique, vidéo, texte et archives.',
       items: [
@@ -498,7 +509,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         {
           title: 'Explorer & Lire les Contenus Publics sur le Web',
           description:
-            'Parcourez et écoutez musiques, vidéos, textes et archives publiques sur le réseau Minb LongStorage directement depuis votre navigateur.',
+            'Parcourez et écoutez musiques, vidéos, textes et archives publiques sur le réseau longstorage / MInB directement depuis votre navigateur.',
           metric: 'Explorer & Lire',
           context: 'Musique · Vidéo · Texte · Archives',
         },
@@ -538,13 +549,13 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       ],
     },
     contact: {
-      kicker: 'Nous Contacter',
-      title: 'Une question sur Minb LongStorage ?',
+      kicker: 'Accès Anticipé MInB & Questions',
+      title: 'Restez informé du prochain lancement de MInB.',
       subtitle:
-        'Envoyez une demande technique ou de partenariat directement à l’équipe Minb LongStorage via notre relais serveur Mailgun.',
-      channelsTitle: 'Réseaux Officiels',
+        'Envoyez une demande d’accès anticipé ou une question technique à l’équipe longstorage via notre relais serveur Mailgun.',
+      channelsTitle: 'Réseaux Officiels · longstorage.app',
       channelsNote:
-        'Suivez les actualités de Minb LongStorage sur le stockage permanent L1, l’exploration multimédia et les outils Web3.',
+        'Suivez les annonces du lancement de MInB, du minting d’actifs on-chain et du stockage permanent L1.',
       form: {
         nameLabel: 'Nom Complet',
         namePlaceholder: 'Marie Curie',
@@ -554,14 +565,14 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         orgPlaceholder: 'Projet Web3, Studio ou Archive Personnelle',
         topicLabel: 'Sujet de la Demande',
         topics: [
+          'Lancement MInB & Accès Anticipé',
           'Stockage Permanent L1 (200+ Ans)',
-          'Migration Web2 vers Web3 (Fichiers / CID / NFT)',
+          'Minting & Migration Web2 vers Web3 (CID / NFT)',
           'Publication & Vente (Musique, Vidéo, Texte)',
-          'Contrat Intelligent, DIDIT & Portefeuille',
         ],
         messageLabel: 'Message',
         messagePlaceholder:
-          'Décrivez vos contenus (musique, vidéo, texte), vos besoins L1 ou vos questions sur le protocole...',
+          'Parlez-nous de votre intérêt pour MInB, des contenus à préserver ou de vos questions techniques...',
         submitIdle: 'Envoyer via Mailgun',
         submitSending: 'Envoi en cours...',
         successTitle: 'Message transmis avec succès',
@@ -581,11 +592,11 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     footer: {
       tagline:
-        'Réseau et protocole décentralisés pour le stockage permanent L1 (200+ ans), l’option L2, la lecture multimédia Web3, l’identité DIDIT et la valeur NFT.',
+        'longstorage (longstorage.app) — Présentation du prochain lancement MInB pour minter des actifs on-chain adossés au stockage L1 permanent.',
       socialTitle: 'Réseaux',
       navigationTitle: 'Sections',
       languageTitle: 'Langue',
-      copyright: 'Minb LongStorage. Tous droits réservés.',
+      copyright: 'longstorage · longstorage.app · MInB Prochainement.',
     },
   },
   de: {
@@ -596,22 +607,28 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       solidity: 'Beständigkeit',
       benefits: 'Vorteile',
       contact: 'Kontakt',
-      cta: 'Briefing Anfragen',
+      cta: 'MInB-Frühzugang',
     },
     hero: {
-      kicker: 'Permanentes Web3-Speicherprotokoll · L1-Beständigkeit · DIDIT & NFT',
-      title: 'Permanentes Langzeitspeicher- und Entdeckungsprotokoll.',
+      kicker: 'longstorage.app · Bevorstehender Start: MInB',
+      title: 'On-Chain-Assets minten mit permanentem Speicher.',
       subtitle:
-        'Minb LongStorage ist ein vollständiges Netzwerk und Protokoll rund um permanenten Layer-1-Speicher (200+ Jahre) mit optionalem erneuerbarem Layer-2-Pinning (1–5 Jahre). Speichern, entdecken, abspielen oder verkaufen Sie Musik, Videos, Texte und Dokumente—von Web2-Uploads bis zu direkten CID/SID- und NFT-Verknüpfungen.',
-      primaryCta: 'Technische Anfrage Senden',
+        'Willkommen bei longstorage—mit dem bevorstehenden Start von MInB, dem Protokoll für permanente Speicher-NFTs und kryptografische On-Chain-Nachweise. Bewahren, entdecken, abspielen oder verkaufen Sie Musik, Videos, Texte und Archive über 200+ Jahre L1-Speicher und optionales L2-Pinning.',
+      comingSoonNote: 'Demnächst: MInB — On-Chain-Minting & Permanentes Speicherprotokoll',
+      primaryCta: 'Frühzugang Anfragen',
       secondaryCta: 'Architektur Entdecken',
       shareLabel: 'Teilen',
       shareCopied: 'Link kopiert',
       shareText:
-        'Minb LongStorage — Permanentes L1-Speicherprotokoll (200+ Jahre) mit Web2-zu-Web3-Brücke, Musik/Video/Text-Wiedergabe, DIDIT-Identität und NFT-Wert.',
+        'longstorage (https://longstorage.app) — Bevorstehender Start von MInB: On-Chain-Assets und NFTs mit permanentem Langzeitspeicher minten.',
       imageAlt: 'Minimalistischer Datenarchiv-Korridor mit Speichermodulen aus gebürstetem Aluminium',
     },
     specs: [
+      {
+        value: 'MInB',
+        label: 'Demnächst',
+        detail: 'Permanente Speicher-NFTs & On-Chain-Nachweise minten',
+      },
       {
         value: '200+ Jahre',
         label: 'Permanenter L1-Kern',
@@ -623,27 +640,25 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         detail: 'Erneuerbare IPFS/Edge-Zyklen für aktiven Kurzzeitbedarf',
       },
       {
-        value: 'Web2 → Web3',
-        label: 'Medien, CID/SID & NFT',
-        detail: 'Musik, Video, Text, Dokumente oder bestehende Web3-Links',
-      },
-      {
         value: 'Wallet + DIDIT',
-        label: 'Protokollsicherheit',
+        label: 'Geprüfte Selbstverwahrung',
         detail: 'Smart-Contract-Eigentum mit DIDIT-Identitätsprüfung',
       },
     ],
     overview: {
-      kicker: 'Ein Vollständiges Netzwerk & Protokoll',
-      title: 'Gebaut für permanente Bewahrung, offene Inhaltsentdeckung und Web3-Eigentum.',
+      kicker: 'Bevorstehender Start · MInB auf longstorage.app',
+      title: 'On-Chain-Nachweise minten mit verifizierbarer Speicherung über Jahrhunderte.',
       description:
-        'Minb LongStorage ist mehr als reiner Speicherplatz: Es bildet ein dezentrales Netzwerk und Protokoll, in dem Nutzer alle Arten von Inhalten—Musik, Videos, Texte und Archive—speichern, durchsuchen und abspielen können. Migrieren Sie nahtlos aus Web2 oder verknüpfen Sie CIDs/SIDs und NFTs direkt mit Smart Contract, DIDIT-Prüfung und Ihrem Wallet.',
+        'longstorage ist das Portal für den bevorstehenden Start von MInB—ein vollständiges Netzwerk, das Kreative, Entwickler und Unternehmen einlädt, permanente Speicher-NFTs zu minten und dauerhafte Datensicherheit aufzubauen. Laden Sie klassische Web2-Dateien hoch oder verknüpfen Sie CIDs, SIDs und NFTs direkt mit Smart Contract, DIDIT-Prüfung und Ihrem Wallet.',
+      launchHighlightTitle: 'Demnächst: Start des MInB-Protokolls',
+      launchHighlightBody:
+        'MInB verbindet On-Chain-Minting direkt mit nachhaltiger Archiv-Ökonomie. Ob Musik, Video, Text oder kritische Nachweise—jedes gemintete Asset ist an dauerhaften, durchsuchbaren oder privat verschlüsselten Speicher geknüpft.',
     },
     architecture: {
       kicker: 'Protokollarchitektur',
       title: 'Jahrhunderte-Beständigkeit in L1 mit optionaler L2-Flexibilität.',
       subtitle:
-        'Während Layer 2 optional erneuerbare 1–5-Jahres-Zyklen abdeckt, liegt die eigentliche Stärke in unserem permanenten Layer-1-Speicher über Jahrhunderte hinweg.',
+        'Während Layer 2 optional erneuerbare 1–5-Jahres-Zyklen abdeckt, liegt die eigentliche Stärke von longstorage und MInB im permanenten Layer-1-Speicher über Jahrhunderte hinweg.',
       cards: [
         {
           index: '01.',
@@ -681,7 +696,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       kicker: 'Technische Solidität & Beständigkeit',
       title: 'Ist das wahr? Das mathematische Modell hinter 200+ Jahren Persistenz.',
       subtitle:
-        'Minb LongStorage verlässt sich nicht auf kommerzielle Versprechen, sondern auf eine dezentrale Speicherarchitektur für Jahrhunderte. Unser Storage-Endowment-Modell garantiert die Verfügbarkeit Ihrer Daten mathematisch über eine erstklassige Infrastruktur.',
+        'longstorage und das kommende MInB-Netzwerk verlassen sich nicht auf kommerzielle Versprechen, sondern auf eine dezentrale Speicherarchitektur für Jahrhunderte. Unser Storage-Endowment-Modell garantiert Datenverfügbarkeit mathematisch.',
       formulaCard: {
         index: '01.',
         title: 'Formel für Endowment-Nachhaltigkeit',
@@ -708,13 +723,13 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         'Auf Kryptografie vertrauen wir: Das System reguliert sich wirtschaftlich selbst durch spieltheoretische Anreize.',
       stackTitle: 'Technologische Infrastruktur & Standards',
       stackSubtitle:
-        'Erstklassige Speicher-, Identitäts-, Smart-Contract- und Abwicklungsschichten hinter Minb LongStorage.',
+        'Erstklassige Speicher-, Identitäts-, Smart-Contract- und Abwicklungsschichten hinter longstorage und MInB.',
       prevLabel: 'Technologien nach links scrollen',
       nextLabel: 'Technologien nach rechts scrollen',
     },
     benefits: {
       kicker: 'Funktionen & Vorteile',
-      title: 'Speichern, verschlüsseln, entdecken, verkaufen und realen Wert im NFT sichern.',
+      title: 'Minten, verschlüsseln, entdecken, verkaufen und realen Wert im NFT sichern.',
       subtitle:
         'Entwickelt für Web3-Interessierte und alle, die Musik, Videos, Texte und digitale Werke dauerhaft bewahren möchten.',
       items: [
@@ -728,7 +743,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         {
           title: 'Öffentliche Inhalte im Web Entdecken & Abspielen',
           description:
-            'Durchsuchen und streamen Sie öffentliche Musik, Videos, Texte und Archive im Minb LongStorage Netzwerk direkt im Browser.',
+            'Durchsuchen und streamen Sie öffentliche Musik, Videos, Texte und Archive im longstorage / MInB Netzwerk direkt im Browser.',
           metric: 'Entdecken & Abspielen',
           context: 'Musik · Video · Text · Archive',
         },
@@ -768,13 +783,13 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       ],
     },
     contact: {
-      kicker: 'Kontakt Aufnehmen',
-      title: 'Fragen zu Minb LongStorage?',
+      kicker: 'MInB Frühzugang & Anfragen',
+      title: 'Bleiben Sie zum Start von MInB verbunden.',
       subtitle:
-        'Senden Sie eine technische Anfrage oder Kooperationsanfrage direkt über unseren serverseitigen Mailgun-Relay an das Minb LongStorage Team.',
-      channelsTitle: 'Offizielle Kanäle',
+        'Senden Sie eine Frühzugangs- oder technische Anfrage direkt über unseren serverseitigen Mailgun-Relay an das longstorage Team.',
+      channelsTitle: 'Offizielle Kanäle · longstorage.app',
       channelsNote:
-        'Verfolgen Sie Neuigkeiten von Minb LongStorage rund um permanenten L1-Speicher, Web3-Medienwiedergabe und Smart Contracts.',
+        'Verfolgen Sie Ankündigungen zum bevorstehenden MInB-Start, On-Chain-Asset-Minting und permanentem L1-Speicher.',
       form: {
         nameLabel: 'Vollständiger Name',
         namePlaceholder: 'Konrad Zuse',
@@ -784,14 +799,14 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
         orgPlaceholder: 'Web3-Projekt, Studio oder Privates Archiv',
         topicLabel: 'Thema der Anfrage',
         topics: [
+          'MInB-Start & Frühzugang',
           'Permanenter L1-Speicher (200+ Jahre)',
-          'Web2-zu-Web3 Migration (Dateien / CID / NFT)',
+          'On-Chain-NFT-Minting & Web2-zu-Web3 Migration',
           'Musik, Video & Text Veröffentlichen / Verkaufen',
-          'Smart Contract, DIDIT & Wallet-Integration',
         ],
         messageLabel: 'Nachricht',
         messagePlaceholder:
-          'Beschreiben Sie Ihre Inhalte (Musik, Video, Text), gewünschte L1-Dauer oder Fragen zum Protokoll...',
+          'Erzählen Sie uns von Ihrem Interesse an MInB, Ihren Inhalten oder Ihren technischen Fragen...',
         submitIdle: 'Über Mailgun Senden',
         submitSending: 'Nachricht wird gesendet...',
         successTitle: 'Anfrage erfolgreich übermittelt',
@@ -811,11 +826,11 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     },
     footer: {
       tagline:
-        'Dezentrales Netzwerk und Protokoll für permanenten L1-Speicher (200+ Jahre), optionale L2-Schicht, Web3-Medienwiedergabe, DIDIT-Identität und NFT-Wert.',
+        'longstorage (longstorage.app) — Bevorstehender Start von MInB zum Minten von On-Chain-Assets mit permanentem L1-Langzeitspeicher.',
       socialTitle: 'Kanäle',
       navigationTitle: 'Bereiche',
       languageTitle: 'Sprache',
-      copyright: 'Minb LongStorage. Alle Rechte vorbehalten.',
+      copyright: 'longstorage · longstorage.app · MInB Demnächst.',
     },
   },
 };

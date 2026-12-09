@@ -50,7 +50,7 @@ export const contactApi = onRequest(
     const domain = process.env.MAILGUN_DOMAIN?.trim() || '';
     const toEmail = process.env.MAILGUN_TO_EMAIL?.trim() || '';
     const fromEmail =
-      process.env.MAILGUN_FROM_EMAIL?.trim() || (domain ? `Minb LongStorage <noreply@${domain}>` : '');
+      process.env.MAILGUN_FROM_EMAIL?.trim() || (domain ? `longstorage <noreply@${domain}>` : '');
     const region = (process.env.MAILGUN_REGION?.trim() || 'us').toLowerCase();
 
     if (!apiKey || !domain || !toEmail || !fromEmail) {
@@ -64,10 +64,10 @@ export const contactApi = onRequest(
 
     const allowedLang = ['en', 'fr', 'de'].includes(rawLanguage) ? rawLanguage.toUpperCase() : 'EN';
     const subjectTopic = rawTopic ? ` — ${rawTopic.slice(0, 80)}` : '';
-    const emailSubject = `[Minb LongStorage] Inquiry from ${rawName}${subjectTopic}`;
+    const emailSubject = `[longstorage.app] Inquiry from ${rawName}${subjectTopic}`;
     const textBody = [
-      'New inquiry submitted via Minb LongStorage',
-      '----------------------------------------',
+      'New inquiry submitted via longstorage (https://longstorage.app)',
+      '------------------------------------------------------------',
       `Name: ${rawName}`,
       `Email: ${rawEmail}`,
       `Organization: ${rawOrganization || 'Not specified'}`,
