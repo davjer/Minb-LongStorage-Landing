@@ -1,0 +1,6 @@
+{
+  "name": "Minb LongStorage",
+  "description": "Cryptographic long-term data preservation, immutable archival architecture, and verifiable multi-region redundancy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
